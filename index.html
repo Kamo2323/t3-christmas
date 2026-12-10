@@ -1,0 +1,435 @@
+<!DOCTYPE html>
+<html lang="en" class="dark">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>T3 Code Christmas Edition</title>
+  <style>
+    :root {
+      color-scheme: dark;
+      --bg: #000000;
+      --surface: #0a0a0c;
+      --surface-2: #121216;
+      --border: rgba(255, 255, 255, 0.09);
+      --border-ice: rgba(186, 230, 253, 0.2);
+      --text: #f4f4f5;
+      --muted: #a1a1aa;
+      --gold: #fcd34d;
+      --ice: #7dd3fc;
+    }
+    * { box-sizing: border-box; }
+    body {
+      margin: 0;
+      min-height: 100vh;
+      background:
+        radial-gradient(ellipse 68% 36% at 22% 0%, rgba(16, 185, 129, 0.14), transparent 65%),
+        radial-gradient(ellipse 62% 34% at 82% 0%, rgba(56, 189, 248, 0.12), transparent 65%),
+        var(--bg);
+      color: var(--text);
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Inter, sans-serif;
+      line-height: 1.55;
+      -webkit-font-smoothing: antialiased;
+    }
+    .lights {
+      display: flex;
+      justify-content: space-around;
+      max-width: 960px;
+      margin: 0 auto;
+      padding: 6px 24px 0;
+      pointer-events: none;
+    }
+    .bulb {
+      width: 6px;
+      height: 10px;
+      border-radius: 2px 2px 99px 99px;
+      animation: twinkle 3.2s ease-in-out infinite;
+    }
+    .bulb:nth-child(4n+1) { background: #ff4d5a; box-shadow: 0 0 12px #ff4d5a; animation-delay: 0s; }
+    .bulb:nth-child(4n+2) { background: #fbbf24; box-shadow: 0 0 12px #fbbf24; animation-delay: 0.6s; }
+    .bulb:nth-child(4n+3) { background: #34d399; box-shadow: 0 0 12px #34d399; animation-delay: 1.2s; }
+    .bulb:nth-child(4n+4) { background: #60a5fa; box-shadow: 0 0 12px #60a5fa; animation-delay: 1.8s; }
+    @keyframes twinkle {
+      0%, 100% { opacity: 0.96; }
+      50% { opacity: 0.45; }
+    }
+    main {
+      max-width: 800px;
+      margin: 0 auto;
+      padding: 36px 20px 80px;
+    }
+    .pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      padding: 4px 12px;
+      border-radius: 999px;
+      border: 1px solid var(--border-ice);
+      background: rgba(14, 17, 23, 0.8);
+      color: var(--ice);
+      font-size: 12px;
+      font-weight: 500;
+    }
+    h1 {
+      margin: 14px 0 10px;
+      font-size: clamp(28px, 5vw, 40px);
+      line-height: 1.12;
+      letter-spacing: -0.02em;
+    }
+    .lead {
+      margin: 0 0 22px;
+      color: var(--muted);
+      font-size: 15px;
+      max-width: 64ch;
+    }
+    .hero-img {
+      width: 100%;
+      border-radius: 14px;
+      border: 1px solid var(--border);
+      margin-bottom: 24px;
+      display: block;
+    }
+    .card {
+      position: relative;
+      margin-bottom: 18px;
+      padding: 22px;
+      border-radius: 14px;
+      border: 1px solid var(--border);
+      background: var(--surface);
+      box-shadow: inset 0 1px 0 rgba(186, 230, 253, 0.16);
+    }
+    .card h2 {
+      margin: 0 0 6px;
+      font-size: 18px;
+      display: flex;
+      align-items: center;
+      gap: 10px;
+    }
+    .tag {
+      font-size: 11px;
+      padding: 2px 8px;
+      border-radius: 999px;
+      background: rgba(252, 211, 77, 0.14);
+      color: var(--gold);
+      font-weight: 500;
+    }
+    .card p {
+      margin: 0 0 12px;
+      color: var(--muted);
+      font-size: 14px;
+    }
+    .label {
+      font-size: 12px;
+      color: var(--muted);
+      margin: 10px 0 6px;
+      font-weight: 500;
+    }
+    .tabs {
+      display: flex;
+      gap: 6px;
+      margin-bottom: 10px;
+    }
+    .tab {
+      border: 1px solid var(--border);
+      background: var(--surface-2);
+      color: var(--muted);
+      padding: 6px 12px;
+      border-radius: 8px;
+      font-size: 13px;
+      cursor: pointer;
+    }
+    .tab.active {
+      color: var(--text);
+      border-color: var(--border-ice);
+      background: rgba(125, 211, 252, 0.1);
+    }
+    .cmd-box {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      padding: 11px 14px;
+      border-radius: 10px;
+      border: 1px solid var(--border);
+      background: #050507;
+      font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+      font-size: 12.5px;
+      color: #e4e4e7;
+      overflow-x: auto;
+    }
+    .cmd-box code {
+      flex: 1;
+      white-space: nowrap;
+    }
+    .btn {
+      flex-shrink: 0;
+      border: 1px solid rgba(255, 255, 255, 0.14);
+      background: #18181b;
+      color: var(--text);
+      padding: 7px 13px;
+      border-radius: 8px;
+      font-size: 12.5px;
+      font-weight: 500;
+      cursor: pointer;
+      text-decoration: none;
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+    }
+    .btn:hover { background: #27272a; }
+    .btn-primary {
+      background: linear-gradient(140deg, #b91c1c, #dc2626);
+      border-color: rgba(254, 202, 202, 0.25);
+      color: #fff;
+    }
+    .btn-primary:hover { background: linear-gradient(140deg, #dc2626, #ef4444); }
+    .toggle-row {
+      display: flex;
+      align-items: flex-start;
+      gap: 8px;
+      margin: 12px 0 4px;
+      font-size: 13px;
+      color: var(--muted);
+      cursor: pointer;
+      user-select: none;
+    }
+    .toggle-row input { margin-top: 3px; }
+    ol {
+      margin: 12px 0 0;
+      padding-left: 20px;
+      color: var(--muted);
+      font-size: 13.5px;
+    }
+    ol li { margin: 4px 0; }
+    ol strong { color: var(--text); font-weight: 500; }
+    .actions {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px;
+      margin-top: 12px;
+    }
+    details {
+      margin-top: 16px;
+      padding: 14px 16px;
+      border-radius: 12px;
+      border: 1px solid var(--border);
+      background: var(--surface);
+      font-size: 13.5px;
+    }
+    summary {
+      cursor: pointer;
+      font-weight: 500;
+      color: var(--text);
+    }
+    .secrets {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+      gap: 8px;
+      margin-top: 12px;
+    }
+    .secret {
+      padding: 10px 12px;
+      border-radius: 8px;
+      border: 1px solid var(--border);
+      background: #050507;
+      font-size: 12.5px;
+      color: var(--muted);
+    }
+    .secret b { display: block; color: var(--text); margin-bottom: 2px; }
+    footer {
+      margin-top: 32px;
+      font-size: 12.5px;
+      color: var(--muted);
+      display: flex;
+      justify-content: space-between;
+      flex-wrap: wrap;
+      gap: 10px;
+    }
+    footer a { color: var(--ice); text-decoration: none; }
+  </style>
+</head>
+<body>
+  <div class="lights" aria-hidden="true">
+    <span class="bulb"></span><span class="bulb"></span><span class="bulb"></span><span class="bulb"></span>
+    <span class="bulb"></span><span class="bulb"></span><span class="bulb"></span><span class="bulb"></span>
+    <span class="bulb"></span><span class="bulb"></span><span class="bulb"></span><span class="bulb"></span>
+  </div>
+
+  <main>
+    <div class="pill">T3 Code Custom Frontend + Pure-CSS Theme</div>
+    <h1>T3 Code Christmas Edition</h1>
+    <p class="lead">
+      Keeps the stock pitch-black T3 Code dark palette and adds interactive snowfall, clickable header fairy lights,
+      a frosted prompt box with Shake snow and Hide snow controls, subtle page touches, and 11 hidden secrets.
+      Use one mode at a time.
+    </p>
+
+    <img class="hero-img" src="./docs/hero.png" alt="T3 Code Christmas Edition dark chat view" />
+
+    <section class="card">
+      <h2>Paste one prompt into any agent in T3 Code <span class="tag">Fastest</span></h2>
+      <p>
+        Works on Windows and macOS with no local build. Pick the live interactive frontend (runs on the stock dark theme)
+        or the standalone CSS theme (runs on the normal bundled frontend).
+      </p>
+
+      <div class="label">Live interactive frontend:</div>
+      <div class="cmd-box">
+        <code id="prompt-frontend">Install the T3 Christmas live frontend from github.com/Kamo2323/t3-christmas</code>
+        <button class="btn btn-primary" type="button" onclick="copyText('prompt-frontend', this)">Copy prompt</button>
+      </div>
+
+      <div class="label">Standalone pure-CSS theme:</div>
+      <div class="cmd-box">
+        <code id="prompt-theme">Install the T3 Christmas theme from github.com/Kamo2323/t3-christmas</code>
+        <button class="btn" type="button" onclick="copyText('prompt-theme', this)">Copy prompt</button>
+      </div>
+    </section>
+
+    <section class="card">
+      <h2>Manual install: Live interactive frontend</h2>
+      <p>
+        Downloads a prebuilt static folder to <code>~/.t3-christmas/dist</code>. No dev server stays running.
+        Background auto-updates are off by default.
+      </p>
+
+      <div class="tabs" role="tablist">
+        <button class="tab active" id="tab-mac" type="button" onclick="selectOs('mac')">macOS / Linux</button>
+        <button class="tab" id="tab-win" type="button" onclick="selectOs('win')">Windows (PowerShell)</button>
+      </div>
+
+      <div class="cmd-box">
+        <code id="install-cmd"></code>
+        <button class="btn btn-primary" id="copy-cmd-btn" type="button" onclick="copyInstallCmd()">Copy</button>
+      </div>
+
+      <label class="toggle-row">
+        <input type="checkbox" id="auto-update-toggle" onchange="renderCmd()" />
+        <span>Opt in to background auto-updates (off by default; adds a 6-hour scheduled check against manifest.json)</span>
+      </label>
+
+      <ol>
+        <li>Run the command above. It copies your local build path to the clipboard.</li>
+        <li>In T3 Code Desktop, open <strong>View &gt; Use Custom Frontend...</strong>, paste the path, and click <strong>Trust and Use</strong>.</li>
+        <li>Keep your theme on stock <strong>T3 Code (Dark)</strong>. Switch back anytime via <strong>View &gt; Restore Bundled Frontend</strong>.</li>
+      </ol>
+    </section>
+
+    <section class="card">
+      <h2>Manual install: Standalone pure-CSS theme</h2>
+      <p>
+        Runs on the normal bundled frontend with zero external network requests.
+      </p>
+      <div class="actions">
+        <button class="btn btn-primary" id="copy-theme-btn" type="button" onclick="copyThemeJson()">Copy Theme JSON</button>
+        <a class="btn" href="./t3-christmas-dark.json" download="t3-christmas-dark.json">Download t3-christmas-dark.json</a>
+      </div>
+      <ol>
+        <li>Open T3 Code <strong>Settings &gt; Appearance &gt; + Add theme</strong>.</li>
+        <li>Paste the JSON and pick <strong>T3 Christmas Dark</strong>. Switch back anytime by picking <strong>T3 Code</strong>.</li>
+      </ol>
+    </section>
+
+    <details>
+      <summary>11 Hidden Holiday Secrets (spoiler hints)</summary>
+      <div class="secrets">
+        <div class="secret"><b>Jingle Bulbs</b>Click five fairy lights along the chat header in a row.</div>
+        <div class="secret"><b>Frosty Desk Buddy</b>Hover the composer snowdrift and click Shake snow three times.</div>
+        <div class="secret"><b>Midnight Sleigh</b>Tap the Santa hat on the T3 logo three times.</div>
+        <div class="secret"><b>North Pole Dispatch</b>Send a prompt containing "let it snow", "ho ho ho", or "grinch".</div>
+        <div class="secret"><b>Wishing Star</b>Click the Christmas countdown badge on a new thread.</div>
+        <div class="secret"><b>North Pole Overdrive</b>Enter the Konami code outside any text input.</div>
+        <div class="secret"><b>Cozy Hearth</b>Click Stoke fire inside Settings &gt; Appearance.</div>
+        <div class="secret"><b>Santa's Model</b>Search for "santa" or "reindeer" inside the model picker.</div>
+        <div class="secret"><b>Workshop Meters</b>Click the holiday meter pill on the Usage page.</div>
+        <div class="secret"><b>Checked Twice</b>Click the Naughty &amp; Nice badge on the Issues page.</div>
+        <div class="secret"><b>Ready to Unwrap</b>Click the wrapped gift badge on the Pull requests page.</div>
+      </div>
+    </details>
+
+    <details>
+      <summary>Uninstall</summary>
+      <p style="margin: 10px 0 8px; color: var(--muted);">
+        First click <strong>View &gt; Restore Bundled Frontend</strong> in T3 Code (or pick another theme), then run:
+      </p>
+      <div class="cmd-box" style="margin-bottom: 8px;">
+        <code>curl -fsSL https://raw.githubusercontent.com/Kamo2323/t3-christmas/main/install.sh | bash -s -- --uninstall</code>
+      </div>
+      <div class="cmd-box">
+        <code>&amp; ([scriptblock]::Create((irm https://raw.githubusercontent.com/Kamo2323/t3-christmas/main/install.ps1))) -Uninstall</code>
+      </div>
+    </details>
+
+    <footer>
+      <span>Built on T3 Code Nightly 0.1.16 (build 5992)</span>
+      <a href="https://github.com/Kamo2323/t3-christmas">github.com/Kamo2323/t3-christmas</a>
+    </footer>
+  </main>
+
+  <script>
+    var currentOs = /win/i.test(navigator.userAgent) ? "win" : "mac";
+    var BASE = "https://raw.githubusercontent.com/Kamo2323/t3-christmas/main";
+
+    function selectOs(os) {
+      currentOs = os;
+      document.getElementById("tab-mac").classList.toggle("active", os === "mac");
+      document.getElementById("tab-win").classList.toggle("active", os === "win");
+      renderCmd();
+    }
+
+    function getCmd() {
+      var auto = document.getElementById("auto-update-toggle").checked;
+      if (currentOs === "win") {
+        return auto
+          ? "& ([scriptblock]::Create((irm " + BASE + "/install.ps1))) -AutoUpdate"
+          : "irm " + BASE + "/install.ps1 | iex";
+      }
+      return auto
+        ? "curl -fsSL " + BASE + "/install.sh | bash -s -- --auto-update"
+        : "curl -fsSL " + BASE + "/install.sh | bash";
+    }
+
+    function renderCmd() {
+      document.getElementById("install-cmd").textContent = getCmd();
+    }
+
+    function copyText(id, btn) {
+      var text = document.getElementById(id).textContent;
+      var orig = btn.textContent;
+      navigator.clipboard.writeText(text).then(function () {
+        btn.textContent = "Copied";
+        setTimeout(function () { btn.textContent = orig; }, 1800);
+      });
+    }
+
+    function copyInstallCmd() {
+      var btn = document.getElementById("copy-cmd-btn");
+      navigator.clipboard.writeText(getCmd()).then(function () {
+        btn.textContent = "Copied";
+        setTimeout(function () { btn.textContent = "Copy"; }, 1800);
+      });
+    }
+
+    function copyThemeJson() {
+      var btn = document.getElementById("copy-theme-btn");
+      btn.textContent = "Loading...";
+      fetch("./t3-christmas-dark.json")
+        .then(function (r) {
+          if (!r.ok) throw new Error("fetch failed");
+          return r.text();
+        })
+        .then(function (text) {
+          return navigator.clipboard.writeText(text);
+        })
+        .then(function () {
+          btn.textContent = "Copied Theme JSON";
+          setTimeout(function () { btn.textContent = "Copy Theme JSON"; }, 2200);
+        })
+        .catch(function () {
+          btn.textContent = "Use Download button";
+          setTimeout(function () { btn.textContent = "Copy Theme JSON"; }, 2200);
+        });
+    }
+
+    selectOs(currentOs);
+  </script>
+</body>
+</html>

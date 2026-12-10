@@ -1,0 +1,8 @@
+{
+  "version": "1.1.0",
+  "t3Version": "0.1.16-nightly.20261210.5992",
+  "publishedAt": "2026-12-10T03:45:00Z",
+  "zipUrl": "https://github.com/Kamo2323/t3-christmas/releases/latest/download/t3-christmas-frontend-dist.zip",
+  "themeUrl": "https://raw.githubusercontent.com/Kamo2323/t3-christmas/main/t3-christmas-dark.json",
+  "notes": "Rebased onto Nightly 5992, added holiday touches across Model Picker, Usage, Issues, Pull Requests, and Settings, and added automatic update checks."
+}
