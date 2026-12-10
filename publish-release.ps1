@@ -40,19 +40,27 @@ try {
   Pop-Location
 }
 
-Write-Host "3. Packaging t3-christmas-frontend-dist.zip (excluding source maps)..."
+Write-Host "3. Packaging t3-christmas-frontend-dist.zip (POSIX forward-slash paths, excluding source maps)..."
 $distDir = Join-Path $WorktreeDir "apps\web\dist"
-$stageDir = Join-Path $env:TEMP ("t3-christmas-pkg-" + [DateTimeOffset]::UtcNow.ToUnixTimeMilliseconds())
 $zipPath = Join-Path $ReleaseRepoDir "t3-christmas-frontend-dist.zip"
 
+if (Test-Path $zipPath) { Remove-Item -LiteralPath $zipPath -Force }
+Add-Type -AssemblyName System.IO.Compression
+Add-Type -AssemblyName System.IO.Compression.FileSystem
+$zipStream = [System.IO.File]::Create($zipPath)
 try {
-  New-Item -ItemType Directory -Path $stageDir -Force | Out-Null
-  Copy-Item -Path (Join-Path $distDir "*") -Destination $stageDir -Recurse -Force
-  Get-ChildItem -LiteralPath $stageDir -Recurse -Filter "*.map" | Remove-Item -Force
-  if (Test-Path $zipPath) { Remove-Item -LiteralPath $zipPath -Force }
-  Compress-Archive -Path (Join-Path $stageDir "*") -DestinationPath $zipPath -CompressionLevel Optimal
+  $archive = New-Object System.IO.Compression.ZipArchive($zipStream, [System.IO.Compression.ZipArchiveMode]::Create)
+  try {
+    $distRoot = (Resolve-Path $distDir).Path.TrimEnd("\", "/")
+    Get-ChildItem -LiteralPath $distRoot -Recurse -File | Where-Object { $_.Extension -ne ".map" } | ForEach-Object {
+      $rel = $_.FullName.Substring($distRoot.Length + 1).Replace("\", "/")
+      [System.IO.Compression.ZipFileExtensions]::CreateEntryFromFile($archive, $_.FullName, $rel, [System.IO.Compression.CompressionLevel]::Optimal) | Out-Null
+    }
+  } finally {
+    $archive.Dispose()
+  }
 } finally {
-  if (Test-Path $stageDir) { Remove-Item -LiteralPath $stageDir -Recurse -Force }
+  $zipStream.Dispose()
 }
 
 Write-Host "4. Copying fresh t3-christmas-dark.json and updating manifest.json..."

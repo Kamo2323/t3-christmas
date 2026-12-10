@@ -128,7 +128,12 @@ else
   curl -fsSL "$ZIP_URL" -o "$TMP_ZIP"
 fi
 
-unzip -q "$TMP_ZIP" -d "$EXTRACT_DIR"
+UNZIP_RC=0
+unzip -q "$TMP_ZIP" -d "$EXTRACT_DIR" || UNZIP_RC=$?
+if [ "$UNZIP_RC" -gt 1 ]; then
+  echo "Failed to extract archive (unzip exit code ${UNZIP_RC})." >&2
+  exit "$UNZIP_RC"
+fi
 
 SRC_ROOT="$EXTRACT_DIR"
 if [ ! -f "${SRC_ROOT}/index.html" ]; then
