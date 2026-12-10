@@ -25,6 +25,7 @@ param(
 )
 
 $ErrorActionPreference = "Stop"
+$ProgressPreference = "SilentlyContinue"
 $TaskName = "T3ChristmasAutoUpdate"
 $DistDir = Join-Path $InstallDir "dist"
 $VersionFile = Join-Path $InstallDir "version.json"
